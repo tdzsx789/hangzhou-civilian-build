@@ -27,47 +27,44 @@ npm start
 
 ## 打包成 Linux 安装包
 
-本项目使用 `electron-packager` 和 `electron-installer-debian` 来打包 Debian 安装包。
-
 ### 在 Linux 系统上打包（推荐）
 
-**注意**：`electron-installer-debian` 需要在 Linux 系统上运行（Debian/Ubuntu），因为它需要系统工具来创建 .deb 包。
-
 ```bash
-npm install
 npm run build:linux
 ```
 
-打包过程分为两步：
-1. 使用 `electron-packager` 打包应用
-2. 使用 `electron-installer-debian` 创建 .deb 安装包
-
-打包完成后，安装包将生成在 `dist/installers` 目录下。
+打包完成后，安装包将生成在 `dist` 目录下。
 
 ### 在 Windows 系统上打包
 
-**重要提示**：`electron-installer-debian` 需要在 Linux 系统上运行，因为它依赖 Linux 系统工具来创建 .deb 包。在 Windows 上有以下解决方案：
+**重要提示**：在 Windows 上无法直接构建 Linux 包（AppImage 和 .deb 都需要 Linux 工具）。有以下几种解决方案：
 
-#### 方式 1：使用 WSL（Windows Subsystem for Linux，推荐）
+#### 方式 1：使用 Docker（推荐）
 
-如果已安装 WSL（Ubuntu/Debian），可以在 WSL 中运行：
+需要先安装 [Docker Desktop](https://www.docker.com/products/docker-desktop)，然后运行：
 
+**生成 .deb 包：**
 ```bash
-# 在 WSL 中
-cd /mnt/d/code/hangzhou-civilian-build
-npm install
-npm run build:linux
+npm run build:linux:docker
 ```
 
-#### 方式 2：使用 Docker
+**生成 AppImage：**
+```bash
+npm run build:linux:appimage
+```
 
-需要先安装 [Docker Desktop](https://www.docker.com/products/docker-desktop)，然后创建一个 Dockerfile 或使用 Docker 容器：
+这会自动使用 Docker 容器来构建 Linux 包，无需在 Windows 上安装 Linux 工具。
+
+#### 方式 2：使用 WSL（Windows Subsystem for Linux）
+
+如果已安装 WSL，可以在 WSL 中运行：
 
 ```bash
-# 使用 Docker 运行 Linux 容器
-docker run -it --rm -v ${PWD}:/workspace -w /workspace node:18 bash
-# 在容器内
-npm install
+npm run build:linux:wsl
+```
+
+或者在 WSL 终端中直接运行：
+```bash
 npm run build:linux
 ```
 
@@ -80,8 +77,8 @@ npm run build:linux
 ```
 
 **推荐顺序**：
-1. 如果有 WSL → 使用方式 1（最简单）
-2. 如果有 Docker → 使用方式 2
+1. 如果有 Docker → 使用方式 1
+2. 如果有 WSL → 使用方式 2
 3. 其他情况 → 使用方式 3
 
 ## 安装生成的安装包
@@ -100,6 +97,14 @@ sudo dpkg -i dist/*.deb
 sudo apt-get install -f
 ```
 
+### 运行 AppImage 文件
+
+AppImage 文件无需安装，直接运行即可：
+
+```bash
+chmod +x dist/*.AppImage
+./dist/*.AppImage
+```
 
 ## 项目结构
 
@@ -120,11 +125,9 @@ Electron 应用内置了 Chromium 浏览器引擎，无需额外安装 Chrome �
 
 ## 注意事项
 
-1. 首次打包时，electron-packager 会下载 Electron 二进制文件，可能需要一些时间
+1. 首次打包时，electron-builder 会下载 Electron 二进制文件，可能需要一些时间
 2. 确保 `apps/program1` 目录下的所有文件都已准备好
 3. 如果需要自定义应用图标，请将图标文件（512x512 PNG）放置在 `build/icon.png`
-4. `electron-installer-debian` 需要在 Linux 系统上运行，Windows 用户请使用 WSL 或 Docker
-5. 打包前确保已安装必要的系统依赖（在 Debian/Ubuntu 上通常已包含）
 
 ## 许可证
 
