@@ -1,0 +1,78 @@
+{
+  "name": "hangzhou-civilian-build",
+  "version": "1.0.0",
+  "description": "杭州居民委员会馆打包程序",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux deb",
+    "build:linux:docker": "electron-builder --linux deb --x64 --docker",
+    "build:linux:appimage": "electron-builder --linux AppImage --x64 --docker",
+    "build:linux:wsl": "wsl bash -c 'npm run build:linux'",
+    "dist": "electron-builder --publish=never"
+  },
+  "keywords": [
+    "electron",
+    "hangzhou"
+  ],
+  "author": {
+    "name": "Hangzhou Civilian",
+    "email": "info@example.com"
+  },
+  "homepage": "https://example.com",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.hangzhou.civilian",
+    "productName": "基层组织制度历史回眸",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "apps/program1/**/*"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "desktop": {
+        "Name": "基层组织制度历史回眸",
+        "Comment": "杭州市民委员会 - 基层组织制度历史回眸",
+        "Categories": "Utility;"
+      }
+    },
+    "deb": {
+      "depends": [
+        "libnss3",
+        "libatk-bridge2.0-0",
+        "libdrm2",
+        "libxkbcommon0",
+        "libxcomposite1",
+        "libxdamage1",
+        "libxfixes3",
+        "libxrandr2",
+        "libgbm1",
+        "libasound2"
+      ],
+      "priority": "optional"
+    }
+  }
+}
